@@ -1,0 +1,3 @@
+* text=auto
+*.bat text eol=crlf
+js/app.js -text

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130">
+  <defs>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#a3dc1d"/><stop offset=".08" stop-color="#c4f75b"/>
+      <stop offset=".28" stop-color="#ceff63" stop-opacity=".51"/>
+      <stop offset="1" stop-color="#97d500" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="front" x2="1" y2=".45">
+      <stop stop-color="white"/><stop offset=".06" stop-color="#ecffa9"/>
+      <stop offset=".3" stop-color="#edff9d" stop-opacity=".55"/>
+      <stop offset=".8" stop-color="#b3ed31" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#eaff90"/>
+    </linearGradient>
+    <path id="tab" d="M6 110 V16 Q6 5 17 5 H55 Q61 5 65 12 L68 17 Q70 22 77 22 H135 Q146 22 146 34 V111 Q146 123 135 123 H17 Q6 123 6 110Z"/>
+    <rect id="face" x="24" y="36" width="133" height="87" rx="11" transform="skewX(-4)"/>
+  </defs>
+  <use href="#tab" fill="url(#back)" stroke="#94c829" stroke-width="4"/>
+  <use href="#tab" transform="translate(3 3) scale(.958 .95)" fill="none" stroke="#edffb9" stroke-width="2"/>
+  <rect x="14" y="31" width="130" height="85" rx="8" fill="#fff" opacity=".72"/>
+  <use href="#face" fill="url(#front)" stroke="#9bc42c" stroke-width="4"/>
+  <use href="#face" fill="none" stroke="#ecff9a" stroke-width="2"/>
+  <use href="#face" transform="translate(4 5) scale(.95 .925)" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>
+  <path d="M21 106 L26 52 Q27 41 38 41 H110 L39 47 Q32 48 31 57Z" fill="white" opacity=".8"/>
+</svg>

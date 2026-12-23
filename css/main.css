@@ -1,0 +1,563 @@
+/* 인트로 */
+#desktop {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+}
+
+h1 {
+    font-size: 13cqw;
+    line-height: 0.96;
+}
+
+.intro {
+    flex: 1;
+    padding: 2svh 0 3svh;
+}
+
+.intro p {
+    font-family: var(--sans);
+    font-size: 3.15cqw;
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -0.0625rem;
+    margin-top: 1.5svh;
+}
+
+.explore {
+    border-top: 0.125rem solid;
+    padding-top: 0.625rem;
+}
+
+/* 폴더 */
+nav {
+    display: flex;
+    gap: 14%;
+    margin: 5svh 0 0 6%;
+}
+
+nav a {
+    text-align: center;
+}
+
+nav a::before {
+    content: '';
+    display: block;
+    width: 11.5cqw;
+    aspect-ratio: 160/130;
+    margin-bottom: 0.5rem;
+    background: url(../images/folder.png) center/contain no-repeat;
+    filter: drop-shadow(0 0.25rem 0.125rem #52680038);
+    transition: transform 0.25s;
+}
+
+nav a:hover::before {
+    transform: translateY(-6%) rotate(-3deg);
+}
+
+/* 터미널 */
+.terminal {
+    position: relative;
+    margin-right: 6%;
+    padding: 0 0 5%;
+    aspect-ratio: 1.5;
+    min-width: 0;
+    border-radius: 1rem;
+    background: linear-gradient(125deg,#101012,#212126);
+    color: white;
+    box-shadow: 0 1.5rem 3rem #1916004d;
+    font-size: 2.2cqw;
+}
+
+.terminal::before {
+    content: '';
+    display: block;
+    margin-bottom: 5%;
+    height: 2.75rem;
+    border-radius: 1rem 1rem 0 0;
+    background: radial-gradient(circle at 1.75rem center, #ff785d 0.5rem, transparent 0.55rem),
+        radial-gradient(circle at 3.5rem center, #ffc437 0.5rem, transparent 0.55rem),
+        radial-gradient(circle at 5.25rem center, #87d43b 0.5rem, transparent 0.55rem), #2c2c2d;
+}
+
+.terminal > :is(label, input, .choices, output) {
+    margin-left: 6%;
+}
+
+.help {
+    float: right;
+    margin-right: 6%;
+    color: #b5f978;
+    font-size: 1rem;
+    line-height: 2;
+}
+
+.help:hover {
+    text-decoration: underline;
+}
+
+input {
+    animation: typing 1s steps(20);
+    display: block;
+    width: 88%;
+    color: #b5f978;
+    margin: 3% 0;
+    cursor: text;
+    caret-color: white;
+}
+
+input:focus {
+    animation: none;
+}
+
+@keyframes typing {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+.choices, output {
+    display: block;
+    width: 56%;
+    font-size: 1.25rem;
+    color: #ccc;
+}
+
+.choices button {
+    display: block;
+    padding: 0.3rem 0;
+    text-align: left;
+}
+
+.choices button:hover {
+    color: var(--lime);
+    text-decoration: underline;
+}
+
+output {
+    color: #ffda99;
+    margin-top: 0.5rem;
+}
+
+/* ENTER 키 */
+.key {
+    position: absolute;
+    right: -5%;
+    bottom: -15%;
+    width: 56%;
+    aspect-ratio: 100/72;
+    background: url(../images/key.png) center/contain no-repeat;
+    filter: drop-shadow(-0.35rem 1rem 0.75rem #75ab008f);
+    font-family: var(--sans);
+    font-size: 3.5cqw;
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: 0.05rem;
+    color: #101306;
+    transform: rotate(-23deg);
+    touch-action: none;
+    user-select: none;
+    transition: translate 0.45s cubic-bezier(0.2,1.7,0.4,1), transform 0.2s;
+}
+
+.key span {
+    display: block;
+    transform: translate(2%, -6%) rotate(7deg) skewX(7deg) scaleY(0.9);
+}
+
+.key span::after {
+    content: '↵';
+    display: block;
+    text-align: right;
+    margin-right: 24%;
+    line-height: 0.8;
+    font-size: 125%;
+}
+
+.key:active {
+    transform: rotate(-20deg) scale(0.94);
+    transition: none;
+}
+
+/* 프로젝트 목록 */
+.list > * {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 19% auto;
+    text-align: left;
+    padding: 6% 2%;
+    border-bottom: var(--line);
+    font-size: 1.75rem;
+}
+
+.list img {
+    display: none;
+}
+
+.list button:is(:hover, :focus-visible) {
+    background: var(--lime);
+    font-weight: bold;
+}
+
+.visible button {
+    animation: appear 0.4s backwards;
+}
+
+.preview {
+    contain: size;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 0.875rem;
+}
+
+.preview img {
+    animation: fade 0.26s;
+    flex: 1;
+    min-height: 0;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(1);
+}
+
+@keyframes fade {
+    from {
+        opacity: 0.4;
+    }
+}
+
+/* 이력서 */
+.github {
+    margin-top: 0.5rem;
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #555;
+}
+
+#resume .columns {
+    margin-top: 6%;
+}
+
+.role {
+    font-size: 2.25rem;
+}
+
+.bio {
+    max-width: 34rem;
+    margin-block: 2.5rem;
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+.career {
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.career h4 {
+    font-size: 1.5rem;
+    margin: 0;
+    border-bottom: var(--line);
+    padding-bottom: 1rem;
+}
+
+.career dl {
+    display: grid;
+    grid-template-columns: minmax(9rem, 27%) 1fr;
+}
+
+.career dt, .career dd {
+    padding-block: 1.375rem;
+    border-bottom: var(--line);
+	align-content: center;
+}
+
+.jobs {
+    margin-bottom: 2.5rem;
+}
+
+.jobs dd {
+    font-weight: 400;
+    word-break: keep-all;
+	font-size:1.125rem;
+}
+
+.career small {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #585850;
+}
+
+.career ul {
+    padding: 1rem 0;
+    margin: 0;
+    list-style: none;
+}
+
+.career li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+    padding-block: 0.45rem;
+}
+
+.skills {
+    border-top: var(--line);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.skills dd {
+    font-size: 1.125rem;
+}
+
+/* PC 풀페이지 */
+@media screen and (min-width: 768px) {
+    main > section {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        max-width: min(106.25rem, 179svh);
+        padding-block: 2.5svh;
+    }
+
+    main > section > h2 {
+        margin-block: 2svh 1.5svh;
+    }
+
+    .terminal {
+        bottom: 3svh;
+    }
+
+    #works > .columns {
+        margin-top: 3svh;
+    }
+
+    .list > * {
+        padding-block: 3svh;
+    }
+
+    #resume .columns {
+        margin-top: 5svh;
+    }
+
+    .profile {
+        position: sticky;
+        top: 6svh;
+    }
+}
+
+@media screen and (min-width: 768px) and (hover: hover) {
+    :root:not(.scrolling) {
+        scroll-snap-type: y mandatory;
+    }
+}
+
+@media screen and (max-width: 1440px), screen and (max-height: 800px) {
+    .list > * {
+        font-size: 1.25rem;
+    }
+
+    .role {
+        font-size: 1.75rem;
+    }
+
+    .bio {
+        font-size: 1.125rem;
+        margin-block: 2rem;
+    }
+
+    .career {
+        font-size: 1.125rem;
+    }
+
+    .career h4, .skills {
+        font-size: 1.25rem;
+    }
+
+    .skills dd {
+        font-size: 1rem;
+    }
+
+    .choices, output, .help {
+        font-size: 0.9375rem;
+    }
+}
+
+@media screen and (max-width: 1023px), screen and (max-height: 650px) {
+    .list > * {
+        font-size: 1.125rem;
+    }
+
+    .role {
+        font-size: 1.5rem;
+    }
+
+    .bio, .career {
+        font-size: 1rem;
+    }
+
+    .career h4, .skills {
+        font-size: 1.125rem;
+    }
+
+    .skills dd {
+        font-size: 0.9375rem;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    .choices, output, .help {
+        font-size: 0.75rem;
+    }
+
+    .key {
+        right: -3%;
+        width: 50%;
+        font-size: 3cqw;
+    }
+}
+
+/* 모바일 */
+@media screen and (max-width: 767px) {
+    #desktop {
+        padding-block: 1.5svh;
+    }
+
+    #desktop header {
+        padding-bottom: 0.5rem;
+    }
+
+    .explore {
+        padding-top: 0.3125rem;
+    }
+
+    .intro {
+        padding: 1.5svh 0 6svh;
+        gap: 2svh;
+        justify-items: center;
+        align-content: space-evenly;
+    }
+
+    .intro > div {
+        width: 100%;
+        max-width: 40svh;
+        min-width: 14rem;
+        container-type: inline-size;
+    }
+
+    h1 {
+        font-size: 27cqw;
+    }
+
+    .intro p {
+        font-size: 6.6cqw;
+        margin-top: 0.5rem;
+    }
+
+    nav {
+        margin: 2svh 0 0;
+        gap: 13%;
+        justify-content: center;
+    }
+
+    nav a::before {
+        width: 22cqw;
+        margin-bottom: 0.25rem;
+    }
+
+    .choices, output {
+        width: 64%;
+    }
+
+    .key {
+        width: 44%;
+        font-size: 6.25cqw;
+        bottom: -6%;
+    }
+
+    .terminal {
+        font-size: 1rem;
+        container-type: inline-size;
+        min-height: 15rem;
+        width: 93%;
+        max-width: 28rem;
+        margin: 0 4% 0 0;
+    }
+
+    .terminal::before {
+        height: 2rem;
+        margin-bottom: 3%;
+    }
+
+    .preview, .list div {
+        display: none;
+    }
+
+    .list button {
+        font-size: 1rem;
+        grid-template-columns: 13% auto;
+        background: none;
+        padding: 1.3rem 0;
+    }
+
+    .list img {
+        aspect-ratio: 800 / 490;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        grid-column: 1/-1;
+        margin-top: 0.75rem;
+    }
+
+    #resume .columns {
+        gap: 3rem;
+    }
+
+    .skills dd {
+        font-size: 0.875rem;
+    }
+
+    .career .jobs {
+        grid-template-columns: 1fr;
+    }
+
+    .career .skills {
+        grid-template-columns: 26% 1fr;
+    }
+
+    .jobs dt {
+        padding: 1.25rem 0 0.375rem;
+        border: 0;
+    }
+
+    .jobs dd {
+        padding: 0 0 1.25rem;
+    }
+
+    .career li {
+        display: block;
+        padding-block: 0.5rem;
+    }
+}
+
+@media screen and (max-width: 767px) and (max-height: 700px) {
+    .terminal {
+        min-height: 12rem;
+        max-width: 18rem;
+        font-size: 0.9375rem;
+    }
+}

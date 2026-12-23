@@ -1,0 +1,10 @@
+node_modules/
+.vite/
+dist/
+mobile-qr.png
+프로젝트 설명 초안.txt
+.env*
+*.log
+*.bundle
+*.zip
+.DS_Store

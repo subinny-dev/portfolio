@@ -1,0 +1,263 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&display=swap');
+
+:root {
+    font-size: 100%;
+    /* 1rem = 16px */
+    --paper: #f4f2eb;
+    --ink: #141412;
+    --lime: #b3f552;
+    --line: 0.0625rem solid var(--ink);
+    --sans: "Pretendard Variable", Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body, dialog {
+    background: radial-gradient(ellipse, #faf8f2, var(--paper) 75%);
+    color: var(--ink);
+    font-family: "JetBrains Mono", Consolas, var(--sans);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+:focus-visible {
+    outline: 0.1875rem solid #4487e5;
+    outline-offset: 0.1875rem;
+}
+
+/* 공통 레이아웃 */
+section, article {
+    max-width: 106.25rem;
+    margin: auto;
+    padding: 2rem 4% 3rem;
+    min-height: 100svh;
+}
+
+header, .sql {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header {
+    padding-bottom: 1.5%;
+    border-bottom: 0.125rem solid;
+}
+
+.intro, .columns {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    align-items: center;
+    gap: 4%;
+}
+
+.columns {
+    margin-top: 3%;
+    align-items: start;
+    gap: 2.5%;
+}
+
+.columns > :last-child {
+    border-left: var(--line);
+    padding-left: 5%;
+}
+
+/* 로고와 제목 */
+header a:first-child, h1, h2, h3 {
+    font-family: var(--sans);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: #070706;
+}
+
+header a:first-child {
+    font-size: 3.75rem;
+}
+
+header a:first-child::after {
+    content: '.';
+    color: #94e533;
+}
+
+h1, h2 {
+    -webkit-text-stroke: 0.025em;
+    white-space: pre-line;
+}
+
+h2 {
+    font-size: 8rem;
+    margin: 3% 0 1.5%;
+    text-transform: uppercase;
+}
+
+h3 {
+    font-size: 4.75rem;
+}
+
+/* SQL 조회 표시 */
+.sql {
+    background: #101010;
+    color: #b5f978;
+    padding: 0.5rem 1.5rem;
+    font-size: 1.625rem;
+}
+
+.sql span {
+    color: white;
+}
+
+/* 타이핑 커서 */
+h1::after, h2::after, .typed::after {
+    content: '';
+    background: #adff2f;
+    display: inline-block;
+    width: 0.16em;
+    height: 0.75em;
+    margin-left: 0.08em;
+    vertical-align: baseline;
+    animation: blink 1s steps(1) infinite;
+}
+
+.typed::after {
+    animation: none;
+    margin-right: -0.24em;
+}
+
+.typed + span, :is(h1, h2):has(.typed)::after {
+    visibility: hidden;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(0.875rem);
+    }
+}
+
+/* 링크 형광펜과 화살표 */
+a:has(.highlight) {
+    display: inline-block;
+    border-bottom: var(--line);
+}
+
+.highlight {
+    background: linear-gradient(var(--lime), var(--lime)) left bottom / 0% 45% no-repeat;
+    transition: background-size 0.3s ease-in-out;
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.3s ease-in-out;
+}
+
+:is(a, button):is(:hover, :focus-visible) .highlight {
+    background-size: 100% 45%;
+}
+
+a:is(:hover, :focus-visible) .arrow {
+    transform: rotate(45deg);
+}
+
+@media screen and (max-width: 1440px), screen and (max-height: 800px) {
+    body, dialog {
+        font-size: 1.125rem;
+    }
+
+    header a:first-child {
+        font-size: 2.75rem;
+    }
+
+    h2 {
+        font-size: 6rem;
+    }
+
+    h3 {
+        font-size: 3.5rem;
+    }
+
+    .sql {
+        font-size: 1.25rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+@media screen and (max-width: 1023px), screen and (max-height: 650px) {
+    body, dialog {
+        font-size: 1rem;
+    }
+
+    header a:first-child {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 4.5rem;
+    }
+
+    h3 {
+        font-size: 3rem;
+    }
+
+    .sql {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    section, article {
+        padding: 1.25rem 5% 2rem;
+    }
+
+    header {
+        padding-bottom: 0.875rem;
+    }
+
+    .intro, .columns {
+        grid-template-columns: 100%;
+        gap: 1.875rem;
+    }
+
+    h2 {
+        font-size: 18vw;
+        margin: 10% 0 5%;
+    }
+
+    .sql {
+        font-size: 0.8125rem;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding: 0.6rem;
+    }
+
+    .columns > :last-child {
+        border: 0;
+        padding: 0;
+    }
+
+    h3 {
+        font-size: 2.8rem;
+    }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+    :root {
+        scroll-behavior: auto;
+    }
+
+    *:not(.preview-motion :is(.highlight, .arrow)), *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .preview-motion :is(h1, h2)::after {
+        animation: blink 1s steps(1) infinite !important;
+    }
+}
