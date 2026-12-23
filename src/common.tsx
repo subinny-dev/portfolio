@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-const root = document.documentElement
-if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
-  root.classList.add('preview-motion')
-}
-
 export function Header({ back, replay }: { back?: () => void; replay?: () => void }) {
   return <header>
     <a href="#desktop" onClick={replay}>Subin</a>
@@ -19,7 +14,6 @@ export function Title({ text, intro = false }: { text: string; intro?: boolean }
   const [count, setCount] = useState(text.length)
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches && !root.classList.contains('preview-motion')) return
     let timer: number
     function type(i: number) {
       setCount(i)

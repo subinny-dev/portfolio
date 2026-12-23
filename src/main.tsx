@@ -9,7 +9,6 @@ function pageScroll() {
   const desktop = matchMedia('screen and (min-width: 768px) and (hover: hover)')
   const sections = Array.from(document.querySelectorAll('main > section'))
   const root = document.documentElement
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   let frame = 0
   let distance = 0
   let locked = false
@@ -22,10 +21,6 @@ function pageScroll() {
   }
 
   function move(target: number) {
-    if (reduce.matches && !root.classList.contains('preview-motion')) {
-      window.scrollTo({ top: target, behavior: 'instant' })
-      return
-    }
     const start = scrollY
     const time = performance.now()
     root.classList.add('scrolling')

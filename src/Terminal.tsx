@@ -80,10 +80,7 @@ export function Intro() {
         requestAnimationFrame(() => document.getElementById('works')?.scrollIntoView())
       }
     }}>
-    <Header replay={() => {
-      document.documentElement.classList.add('preview-motion')
-      setReplay(replay + 1)
-    }} />
+    <Header replay={() => setReplay(replay + 1)} />
     <div className="intro">
       <div>
         <Title intro key={replay} text={'Hello,\nWorld!'} />

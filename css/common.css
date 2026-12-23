@@ -252,12 +252,11 @@ a:is(:hover, :focus-visible) .arrow {
         scroll-behavior: auto;
     }
 
-    *:not(.preview-motion :is(.highlight, .arrow)), *::before, *::after {
+    input, .visible button, .preview img, dialog[open] article {
         animation: none !important;
-        transition: none !important;
     }
 
-    .preview-motion :is(h1, h2)::after {
-        animation: blink 1s steps(1) infinite !important;
+    nav a::before, .key {
+        transition: none !important;
     }
 }
