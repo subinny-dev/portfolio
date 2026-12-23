@@ -87,7 +87,7 @@ export function Intro() {
     <div className="intro">
       <div>
         <Title intro key={replay} text={'Hello,\nWorld!'} />
-        <p>I’m Subin, a Web Publisher.</p>
+        <p>디자인으로 시작해 코드로 완성합니다.</p>
         <nav><a href="#works">Works</a><a href="#resume">Resume</a></nav>
       </div>
       <form className="terminal" autoComplete="off" onSubmit={e => { e.preventDefault(); execute() }}>

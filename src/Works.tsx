@@ -27,15 +27,29 @@ function Detail({ project }: { project: Project }) {
       <div className="columns">
         <div className="info">
           <h3>{project.name}</h3>
-          <h4>프로젝트 개요</h4><p>{project.text}</p>
-          <h4>작업 범위 및 기여도</h4><p>Design 100% / Publishing 100%</p>
-          <h4>사용 기술 및 디자인 툴</h4><p>{project.skills.join(' / ')}</p>
-          <div className="visit"><Link href={project.url} label="실서버 바로가기" /></div>
+          <h4>프로젝트 개요</h4>
+          <h5>[기획 배경]</h5>
+          <p>{project.background}</p>
+          <h5>[디자인 및 구현]</h5>
+          {project.implementation.map(text => <p key={text}>{text}</p>)}
+          {project.result && <>
+            <h5>[적용 결과]</h5>
+            <p>{project.result}</p>
+          </>}
+          <div className="details">
+            <h4>작업 범위 및 기여도</h4><p>Design 100% / Publishing 100%</p>
+            <h4>사용 기술 및 디자인 툴</h4><p>{project.skills.join(' / ')}</p>
+            <Link href={project.url} label="실서버 바로가기" />
+          </div>
         </div>
         <div className="gallery">
-          {['main', 'sub', 'mobile'].map((view, i) =>
-            <img key={view} src={`images/${project.image}-${view}.jpg`}
-              alt={project.name + ' ' + ['메인', '서브', '모바일'][i] + ' 화면'} />)}
+          {['main', 'sub', 'mobile'].map((view, i) => {
+            const src = `images/${project.image}-${view}.jpg`
+            return <a key={view} href={src} target="_blank" rel="noopener">
+              <span>{view} ↗</span>
+              <img src={src} alt={project.name + ' ' + ['메인', '서브', '모바일'][i] + ' 화면'} />
+            </a>
+          })}
         </div>
       </div>
       <button className="next" onClick={() => location.replace('#works/' + next.id)}>

@@ -38,21 +38,20 @@ export function Resume() {
       <div className="profile">
         <h3>Subin Yang</h3>
         <p className="role">Web Publisher</p>
-        <p className="bio" lang="la">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-          incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-          nostrud exercitation ullamco laboris.
+        <p className="bio">
+          디자인과 코드 모두 간결한 것을 좋아하는 웹 퍼블리셔입니다. 직관적인 화면과 효율적인 코드 작성을 중요하게 생각합니다.
+          <span>현재는 퍼블리싱을 넘어 프론트엔드 개발까지 역량을 넓혀가고 있습니다.</span>
         </p>
-        <Link href="mailto:ydm7920@naver.com" label="ydm7920@naver.com" /><br />
+        <Link href="mailto:ydm7920@naver.com" label="ydm7920@naver.com" />
         <GitHub />
       </div>
       <div className="career">
         <h4>근무 이력</h4>
         <dl className="jobs">
           <dt>에스이코리아<small>2021.12 – Now</small></dt>
-          <dd>다양한 SI 프로젝트에서 UI/UX 기획과 디자인, 마크업 개발을 담당하며 홈페이지 유지보수도 맡고 있습니다.</dd>
+          <dd>다양한 프로젝트에서 사용자 편의성을 고려한 UI 디자인과 웹 퍼블리싱을 담당하며 홈페이지 운영 및 유지보수도 맡고 있습니다.</dd>
           <dt>카페봄봄<small>2019.07 – 2021.08</small></dt>
-          <dd>기획관리팀으로 근무하면서 마케팅 자료를 디자인하여 배포했고 직영점 및 가맹점을 위한 행사를 기획하고 지원했으며 자사 홈페이지의 유지보수를 담당했습니다. </dd>
+          <dd>마케팅 자료를 제작·배포하고 홈페이지를 관리했습니다. 직영점과 가맹점 행사도 기획하고 지원했습니다.</dd>
         </dl>
         <h4>보유 자격</h4>
         <ul>
