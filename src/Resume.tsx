@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Header, Link, Title } from './common'
 import { resumeQuery } from './query'
 
-const user = 'yang-subin-dev'
+const user = 'subinny-dev'
 
 function GitHub() {
   const [status, setStatus] = useState('GitHub 불러오는 중…')
