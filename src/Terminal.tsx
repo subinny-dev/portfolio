@@ -31,7 +31,7 @@ export function Intro() {
   const [replay, setReplay] = useState(0)
   const [message, setMessage] = useState('')
   const [help, setHelp] = useState(false)
-  const examples = help ? [detailQuery(2)] : [worksQuery, resumeQuery]
+  const examples = help ? [detailQuery(1)] : [worksQuery, resumeQuery]
   const input = useRef<HTMLInputElement>(null)
   const history = useRef<string[]>([])
   const cursor = useRef(0)
@@ -108,7 +108,12 @@ export function Intro() {
               setMessage('')
             }}>{help ? sql.slice(sql.indexOf('WHERE')) : sql}</button>)}
         </div>
-        <output aria-live="polite">{message || (help && '↑↓ 기록 · CLEAR')}</output>
+        <output aria-live="polite">
+          {message || (help && <>
+            예시를 선택하고 Enter를 누르면 해당 프로젝트로 이동합니다.
+            <small>↑↓ 기록 · CLEAR</small>
+          </>)}
+        </output>
         <EnterKey />
       </form>
     </div>

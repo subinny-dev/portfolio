@@ -21,11 +21,11 @@ React와 TypeScript로 화면을 구성하고 Vite로 빌드합니다. 스타일
 
 ```sql
 SELECT * FROM works;
-SELECT * FROM works WHERE id = 2;
+SELECT * FROM works WHERE id = 1;
 SELECT * FROM resume;
 ```
 
-`HELP`는 조회 예시를 보여주고 `CLEAR`는 입력창을 비웁니다. ↑와 ↓로 입력 기록을 탐색할 수 있습니다.
+`HELP`에서 `WHERE id = 1;`을 선택하고 Enter를 누르면 대구대학교 CMS 상세 화면이 열립니다. `CLEAR`는 입력창을 비웁니다. ↑와 ↓로 입력 기록을 탐색할 수 있습니다.
 
 ## 로컬 실행
 
