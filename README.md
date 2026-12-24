@@ -45,4 +45,4 @@ Windows에서는 [개발서버 시작.bat](개발서버%20시작.bat)을 실행�
 
 다른 PC에서 작업을 이어갈 때는 먼저 `git pull --ff-only`로 변경 사항을 받습니다. 의존성이 바뀌었다면 `npm ci`를 다시 실행합니다.
 
-`npm run build`는 타입을 검사하고 [js/app.js](js/app.js)를 갱신합니다. TSX나 프로젝트 데이터를 수정했다면 빌드 후 이 파일도 함께 커밋합니다. GitHub Pages는 `main` 브랜치의 루트에 있는 [index.html](index.html)을 사용합니다.
+`npm test`는 터미널 명령 해석을 확인합니다. `npm run build`는 타입을 검사하고 [js/app.js](js/app.js)를 갱신합니다. TSX나 프로젝트 데이터를 수정했다면 빌드 후 이 파일도 함께 커밋합니다. GitHub Pages는 `main` 브랜치의 루트에 있는 [index.html](index.html)을 사용합니다.

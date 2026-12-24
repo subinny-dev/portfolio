@@ -7,9 +7,9 @@ const user = 'subinny-dev'
 function GitHub() {
   const [status, setStatus] = useState('GitHub 불러오는 중…')
   useEffect(() => {
-    const signal = AbortSignal.timeout(8000)
+    // timeout을 지원하지 않는 브라우저의 오류도 아래 catch에서 처리되도록 load 안에서 호출한다.
     async function load<T>(path: string): Promise<T> {
-      const response = await fetch(`https://api.github.com/users/${user}${path}`, { signal })
+      const response = await fetch(`https://api.github.com/users/${user}${path}`, { signal: AbortSignal.timeout(8000) })
       if (!response.ok) throw new Error('GitHub')
       return response.json()
     }

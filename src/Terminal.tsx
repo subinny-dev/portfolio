@@ -68,6 +68,7 @@ export function Intro() {
       return
     }
     location.hash = command
+    document.getElementById(command)!.scrollIntoView() // 주소가 이미 같으면 브라우저가 이동하지 않는다.
     document.querySelector<HTMLAnchorElement>(location.hash + ' a')?.focus({ preventScroll: true })
   }
 

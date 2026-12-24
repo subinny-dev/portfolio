@@ -11,11 +11,7 @@ const views = { main: '메인', sub: '서브', mobile: '모바일' }
 function Detail({ project }: { project: Project }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
-
-  function back() {
-    location.replace('#works')
-    dialog.current!.close() // 화면에서 제거되기 전에 닫아야 목록으로 포커스가 돌아간다.
-  }
+  const back = () => location.replace('#works')
 
   useEffect(() => {
     const panel = dialog.current!
@@ -73,7 +69,11 @@ export function Works() {
   const current = hovered ?? projects[0]
 
   useEffect(() => {
-    const change = () => setHash(location.hash)
+    function change() {
+      // 화면에서 제거되기 전에 닫아야 목록으로 포커스가 돌아간다.
+      if (location.hash === '#works') document.querySelector('dialog')?.close()
+      setHash(location.hash)
+    }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])

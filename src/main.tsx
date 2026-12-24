@@ -75,8 +75,16 @@ function pageScroll() {
   }
 }
 
+// 브라우저가 주소의 섹션을 찾을 때는 아직 렌더링 전이다. 새로고침은 읽던 위치를 유지하도록 제외한다.
+function openLinkedSection() {
+  const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  if (entry?.type !== 'navigate') return
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+}
+
 function Portfolio() {
   useEffect(pageScroll, [])
+  useEffect(openLinkedSection, [])
   return <>
     <Intro />
     <Works />
