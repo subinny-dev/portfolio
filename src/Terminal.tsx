@@ -30,12 +30,17 @@ function EnterKey() {
 export function Intro() {
   const [replay, setReplay] = useState(0)
   const [message, setMessage] = useState('')
-  const [help, setHelp] = useState(false)
+  const [help, setHelp] = useState<'works' | 'resume' | null>(null)
   const examples = help ? [detailQuery(1)] : [worksQuery, resumeQuery]
   const input = useRef<HTMLInputElement>(null)
   const history = useRef<string[]>([])
   const cursor = useRef(0)
   const swipe = useRef<React.Touch | null>(null)
+
+  function showHelp(sql: string) {
+    setMessage('')
+    setHelp(parseQuery(sql) === 'resume' ? 'resume' : 'works')
+  }
 
   function execute() {
     const field = input.current!
@@ -47,12 +52,12 @@ export function Intro() {
     setMessage('')
     if (!command) return setMessage('쿼리를 확인해 주세요. HELP로 명령어 보기')
     if (command === 'clear') {
-      setHelp(false)
+      setHelp(null)
       field.value = ''
       return
     }
     if (command === 'help') {
-      setHelp(true)
+      setHelp('works')
       return
     }
     if (typeof command === 'object') {
@@ -89,9 +94,18 @@ export function Intro() {
       </div>
       <form className="terminal" autoComplete="off" onSubmit={e => { e.preventDefault(); execute() }}>
         <label htmlFor="query">subin@portfolio</label>
-        <button type="button" className="help" aria-expanded={help}
-          onClick={() => { setHelp(!help); setMessage('') }}>{help ? 'BACK' : 'HELP'}</button>
+        <button type="button" className="help" aria-expanded={!!help}
+          onClick={() => {
+            if (help) {
+              setHelp(null)
+              setMessage('')
+            } else {
+              showHelp(input.current!.value)
+              input.current!.focus({ preventScroll: true })
+            }
+          }}>{help ? 'BACK' : 'HELP'}</button>
         <input ref={input} id="query" defaultValue={worksQuery} spellCheck={false} enterKeyHint="go"
+          onChange={e => { if (help) showHelp(e.currentTarget.value) }}
           autoCapitalize="off" onKeyDown={e => {
             if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
             e.preventDefault()
@@ -99,8 +113,9 @@ export function Intro() {
             if (i < 0 || i > history.current.length) return
             cursor.current = i
             e.currentTarget.value = history.current[i] ?? ''
+            if (help) showHelp(e.currentTarget.value)
           }} />
-        <div className="choices">
+        {help !== 'resume' && <div className="choices">
           {examples.map(sql =>
             <button key={sql} type="button" onClick={() => {
               const field = input.current!
@@ -109,9 +124,9 @@ export function Intro() {
               if (help) field.setSelectionRange(sql.lastIndexOf(' ') + 1, sql.indexOf(';'))
               setMessage('')
             }}>{help ? sql.slice(sql.indexOf('WHERE')) : sql}</button>)}
-        </div>
+        </div>}
         <output aria-live="polite">
-          {message || (help && <>
+          {message || (help === 'resume' ? '이력서 페이지로 이동합니다.' : help && <>
             예시 선택 후 1~{projects.length} 중 하나를 입력하고 Enter를 누르면 해당 프로젝트가 열립니다.
             <small>↑↓ 기록 · CLEAR</small>
           </>)}

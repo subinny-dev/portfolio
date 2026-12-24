@@ -25,7 +25,7 @@ SELECT * FROM works WHERE id = 1;
 SELECT * FROM resume;
 ```
 
-`HELP`에서 `WHERE id = 1;`을 선택하고 Enter를 누르면 대구대학교 CMS 상세 화면이 열립니다. `CLEAR`는 입력창을 비웁니다. ↑와 ↓로 입력 기록을 탐색할 수 있습니다.
+`HELP`는 현재 쿼리에 맞는 안내를 보여줍니다. Works에서는 `WHERE id = 1;`을 선택한 뒤 번호를 바꿔 프로젝트를 열 수 있고, Resume에서는 Enter를 누르면 이력서로 이동합니다. `CLEAR`는 입력창을 비웁니다. ↑와 ↓로 입력 기록을 탐색할 수 있습니다.
 
 ## 로컬 실행
 
