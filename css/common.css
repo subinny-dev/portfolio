@@ -249,8 +249,11 @@ a:is(:hover, :focus-visible) .arrow {
         scroll-behavior: auto;
     }
 
-    *, ::before, ::after {
+    input, .visible a, .preview img, dialog[open] article {
         animation: none !important;
+    }
+
+    nav a::before, .enter-key {
         transition: none !important;
     }
 }

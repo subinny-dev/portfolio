@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { reducedMotion } from './common'
 import { Intro } from './Terminal'
 import { Works } from './Works'
 import { Resume } from './Resume'
@@ -22,7 +21,6 @@ function pageScroll() {
   }
 
   function move(target: number) {
-    if (reducedMotion.matches) return window.scrollTo({ top: target, behavior: 'instant' })
     const start = scrollY
     const time = performance.now()
     root.classList.add('scrolling')

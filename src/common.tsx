@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-
 export function Header({ back, replay }: { back?: () => void; replay?: () => void }) {
   return <header>
     <a className="logo" href="#desktop" onClick={replay}>Subin</a>
@@ -16,7 +14,6 @@ export function Title({ text, intro = false }: { text: string; intro?: boolean }
   const [count, setCount] = useState(text.length)
 
   useEffect(() => {
-    if (reducedMotion.matches) return
     let timer: number
     function type(i: number) {
       setCount(i)
