@@ -103,14 +103,16 @@ export function Intro() {
         <div className="choices">
           {examples.map(sql =>
             <button key={sql} type="button" onClick={() => {
-              input.current!.value = sql
-              input.current!.focus()
+              const field = input.current!
+              field.value = sql
+              field.focus()
+              if (help) field.setSelectionRange(sql.lastIndexOf(' ') + 1, sql.indexOf(';'))
               setMessage('')
             }}>{help ? sql.slice(sql.indexOf('WHERE')) : sql}</button>)}
         </div>
         <output aria-live="polite">
           {message || (help && <>
-            예시를 선택하고 Enter를 누르면 해당 프로젝트로 이동합니다.
+            예시 선택 후 1~{projects.length} 중 하나를 입력하고 Enter를 누르면 해당 프로젝트가 열립니다.
             <small>↑↓ 기록 · CLEAR</small>
           </>)}
         </output>
