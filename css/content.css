@@ -75,7 +75,7 @@ dialog .columns {
     background: var(--lime);
 }
 
-.details {
+.project-meta {
     position: sticky;
     top: 2rem;
     margin-top: 2rem;
@@ -83,17 +83,17 @@ dialog .columns {
     padding-bottom: 1.25rem;
 }
 
-.details h4 {
+.project-meta h4 {
     margin: 1rem 0 0;
     font-size: 1.125rem;
 }
 
-.details a {
+.project-meta a {
     margin-top: 1.25rem;
     font-weight: 800;
 }
 
-.next {
+.next-project {
     display: block;
     width: 100%;
     text-align: left;
@@ -127,7 +127,7 @@ dialog .columns {
     text-transform: uppercase;
 }
 
-.next:is(:hover, :focus-visible) .arrow {
+.next-project:is(:hover, :focus-visible) .arrow {
     transform: translateX(0.375rem);
 }
 
@@ -144,7 +144,7 @@ dialog .columns {
         font-size: 2rem;
     }
 
-    .info p, .info h5, .details h4 {
+    .info p, .info h5, .project-meta h4 {
         font-size: 1rem;
     }
 }
@@ -161,7 +161,6 @@ dialog .columns {
     .info h3 {
         font-size: 1.625rem;
     }
-
 }
 
 @media screen and (max-width: 767px) {
@@ -169,7 +168,7 @@ dialog .columns {
         grid-template-columns: 100%;
     }
 
-    .details {
+    .project-meta {
         position: static;
     }
 

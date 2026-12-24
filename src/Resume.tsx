@@ -7,21 +7,21 @@ const user = 'subinny-dev'
 function GitHub() {
   const [status, setStatus] = useState('GitHub 불러오는 중…')
   useEffect(() => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 8000)
-    async function load(path: string) {
-      const response = await fetch(`https://api.github.com/users/${user}${path}`, { signal: controller.signal })
+    const signal = AbortSignal.timeout(8000)
+    async function load<T>(path: string): Promise<T> {
+      const response = await fetch(`https://api.github.com/users/${user}${path}`, { signal })
       if (!response.ok) throw new Error('GitHub')
       return response.json()
     }
-    Promise.all([load(''), load('/repos?sort=updated&per_page=1')])
+    Promise.all([
+      load<{ public_repos: number }>(''),
+      load<{ updated_at: string }[]>('/repos?sort=updated&per_page=1')
+    ])
       .then(([profile, repos]) => {
         const date = repos[0] && new Date(repos[0].updated_at).toLocaleDateString('ko-KR')
         setStatus(`공개 저장소 ${profile.public_repos}개` + (date ? ' · 최근 업데이트 ' + date : ''))
       })
       .catch(() => setStatus('저장소 정보는 GitHub에서 확인해 주세요.'))
-      .finally(() => clearTimeout(timer))
-    return () => { clearTimeout(timer); controller.abort() }
   }, [])
   return <>
     <Link href={'https://github.com/' + user} label="GitHub" />

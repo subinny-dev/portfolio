@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
+export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
 export function Header({ back, replay }: { back?: () => void; replay?: () => void }) {
   return <header>
-    <a href="#desktop" onClick={replay}>Subin</a>
-    {back ? <button autoFocus onClick={back}>← Back to Works</button>
+    <a className="logo" href="#desktop" onClick={replay}>Subin</a>
+    {back ? <button className="back" onClick={back}>← Back to Works</button>
       : !replay && <a href="#desktop">← Desktop</a>}
   </header>
 }
@@ -14,6 +16,7 @@ export function Title({ text, intro = false }: { text: string; intro?: boolean }
   const [count, setCount] = useState(text.length)
 
   useEffect(() => {
+    if (reducedMotion.matches) return
     let timer: number
     function type(i: number) {
       setCount(i)

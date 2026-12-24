@@ -64,7 +64,7 @@ header {
 }
 
 /* 로고와 제목 */
-header a:first-child, h1, h2, h3 {
+.logo, h1, h2, h3 {
     font-family: var(--sans);
     font-weight: 900;
     line-height: 1;
@@ -72,11 +72,11 @@ header a:first-child, h1, h2, h3 {
     color: #070706;
 }
 
-header a:first-child {
+.logo {
     font-size: 3.75rem;
 }
 
-header a:first-child::after {
+.logo::after {
     content: '.';
     color: #94e533;
 }
@@ -171,7 +171,7 @@ a:is(:hover, :focus-visible) .arrow {
         font-size: 1.125rem;
     }
 
-    header a:first-child {
+    .logo {
         font-size: 2.75rem;
     }
 
@@ -194,7 +194,7 @@ a:is(:hover, :focus-visible) .arrow {
         font-size: 1rem;
     }
 
-    header a:first-child {
+    .logo {
         font-size: 2rem;
     }
 
@@ -252,11 +252,8 @@ a:is(:hover, :focus-visible) .arrow {
         scroll-behavior: auto;
     }
 
-    input, .visible button, .preview img, dialog[open] article {
+    *, ::before, ::after {
         animation: none !important;
-    }
-
-    nav a::before, .key {
         transition: none !important;
     }
 }

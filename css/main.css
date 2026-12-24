@@ -122,9 +122,12 @@ input:focus {
 
 .choices, output {
     display: block;
-    width: 56%;
     font-size: 1.25rem;
     color: #ccc;
+}
+
+.choices {
+    width: 56%;
 }
 
 .choices button {
@@ -153,7 +156,7 @@ output small {
 }
 
 /* ENTER 키 */
-.key {
+.enter-key {
     position: absolute;
     right: -5%;
     bottom: -15%;
@@ -173,12 +176,12 @@ output small {
     transition: translate 0.45s cubic-bezier(0.2,1.7,0.4,1), transform 0.2s;
 }
 
-.key span {
+.enter-key span {
     display: block;
     transform: translate(2%, -6%) rotate(7deg) skewX(7deg) scaleY(0.9);
 }
 
-.key span::after {
+.enter-key span::after {
     content: '↵';
     display: block;
     text-align: right;
@@ -187,13 +190,13 @@ output small {
     font-size: 125%;
 }
 
-.key:active {
+.enter-key:active {
     transform: rotate(-20deg) scale(0.94);
     transition: none;
 }
 
 /* 프로젝트 목록 */
-.list > * {
+.project-list > * {
     display: grid;
     width: 100%;
     grid-template-columns: 19% auto;
@@ -203,16 +206,16 @@ output small {
     font-size: 1.75rem;
 }
 
-.list img {
+.project-list img {
     display: none;
 }
 
-.list button:is(:hover, :focus-visible) {
+.project-list a:is(:hover, :focus-visible) {
     background: var(--lime);
     font-weight: bold;
 }
 
-.visible button {
+.visible a {
     animation: appear 0.4s backwards;
 }
 
@@ -371,7 +374,7 @@ output small {
         margin-top: 3svh;
     }
 
-    .list > * {
+    .project-list > * {
         padding-block: 3svh;
     }
 
@@ -392,7 +395,7 @@ output small {
 }
 
 @media screen and (max-width: 1440px), screen and (max-height: 800px) {
-    .list > * {
+    .project-list > * {
         font-size: 1.25rem;
     }
 
@@ -423,7 +426,7 @@ output small {
 }
 
 @media screen and (max-width: 1023px), screen and (max-height: 650px) {
-    .list > * {
+    .project-list > * {
         font-size: 1.125rem;
     }
 
@@ -449,7 +452,7 @@ output small {
         font-size: 0.75rem;
     }
 
-    .key {
+    .enter-key {
         right: -3%;
         width: 50%;
         font-size: 3cqw;
@@ -508,7 +511,7 @@ output small {
         width: 64%;
     }
 
-    .key {
+    .enter-key {
         width: 44%;
         font-size: 6.25cqw;
         bottom: -6%;
@@ -532,18 +535,18 @@ output small {
         margin-bottom: 3%;
     }
 
-    .preview, .list div {
+    .preview, .project-list div {
         display: none;
     }
 
-    .list button {
+    .project-list a {
         font-size: 1rem;
         grid-template-columns: 13% auto;
         background: none;
         padding: 1.3rem 0;
     }
 
-    .list img {
+    .project-list img {
         aspect-ratio: 800 / 490;
         object-fit: cover;
         object-position: top;

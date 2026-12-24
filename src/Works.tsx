@@ -4,18 +4,24 @@ import { worksQuery, detailQuery } from './query'
 import projects from './projects.json'
 
 type Project = typeof projects[number]
-const number = (id: number) => String(id).padStart(2, '0')
-const preview = (p: Project) => `images/${p.image}-preview.jpg`
+const formatId = (id: number) => String(id).padStart(2, '0')
+const previewSrc = (project: Project) => `images/${project.image}-preview.jpg`
+const views = { main: '메인', sub: '서브', mobile: '모바일' }
 
 function Detail({ project }: { project: Project }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
-  const back = () => location.replace('#works')
+
+  function back() {
+    location.replace('#works')
+    dialog.current!.close() // 화면에서 제거되기 전에 닫아야 목록으로 포커스가 돌아간다.
+  }
 
   useEffect(() => {
     const panel = dialog.current!
     panel.showModal()
     panel.scrollTop = 0
+    panel.querySelector<HTMLElement>('.back')!.focus()
     return () => panel.close()
   }, [project])
 
@@ -36,23 +42,23 @@ function Detail({ project }: { project: Project }) {
             <h5>[적용 결과]</h5>
             <p>{project.result}</p>
           </>}
-          <div className="details">
+          <div className="project-meta">
             <h4>작업 범위 및 기여도</h4><p>Design 100% / Publishing 100%</p>
             <h4>사용 기술 및 디자인 툴</h4><p>{project.skills.join(' / ')}</p>
             <Link href={project.url} label="실서버 바로가기" />
           </div>
         </div>
         <div className="gallery">
-          {['main', 'sub', 'mobile'].map((view, i) => {
+          {Object.entries(views).map(([view, name]) => {
             const src = `images/${project.image}-${view}.jpg`
             return <a key={view} href={src} target="_blank" rel="noopener">
               <span>{view} ↗</span>
-              <img src={src} alt={project.name + ' ' + ['메인', '서브', '모바일'][i] + ' 화면'} />
+              <img src={src} alt={`${project.name} ${name} 화면`} />
             </a>
           })}
         </div>
       </div>
-      <button className="next" onClick={() => location.replace('#works/' + next.id)}>
+      <button className="next-project" onClick={() => location.replace('#works/' + next.id)}>
         다음 프로젝트 <span className="arrow" aria-hidden="true">→</span> <span className="highlight">{next.title}</span>
       </button>
     </article>
@@ -61,24 +67,25 @@ function Detail({ project }: { project: Project }) {
 
 export function Works() {
   const [hash, setHash] = useState(location.hash)
-  const [hover, setHover] = useState<Project>()
+  const [hovered, setHovered] = useState<Project>()
   const list = useRef<HTMLDivElement>(null)
   const project = projects.find(p => hash === '#works/' + p.id)
-  const current = hover ?? projects[0]
+  const current = hovered ?? projects[0]
 
   useEffect(() => {
     const change = () => setHash(location.hash)
     window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+
+  useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       entry.target.classList.add('visible')
       observer.disconnect()
     })
     observer.observe(list.current!)
-    return () => {
-      window.removeEventListener('hashchange', change)
-      observer.disconnect()
-    }
+    return () => observer.disconnect()
   }, [])
 
   return <section id="works">
@@ -88,18 +95,17 @@ export function Works() {
       {worksQuery}<span>{projects.length} rows returned.</span>
     </div>
     <div className="columns">
-      <div ref={list} className="list" onMouseLeave={() => setHover(undefined)}>
-        <div onMouseEnter={() => setHover(undefined)}>ID <span>PROJECT</span></div>
+      <div ref={list} className="project-list" onMouseLeave={() => setHovered(undefined)}>
+        <div onMouseEnter={() => setHovered(undefined)}>ID <span>PROJECT</span></div>
         {projects.map((p, i) =>
-          <button key={p.id} style={{ animationDelay: i * 90 + 'ms' }}
-            onMouseEnter={() => setHover(p)} onFocus={() => setHover(p)} onBlur={() => setHover(undefined)}
-            onClick={() => { location.hash = 'works/' + p.id }}>
-            {number(p.id)}<span>{p.title} ↗</span><img src={preview(p)} alt="" />
-          </button>)}
+          <a key={p.id} href={'#works/' + p.id} style={{ animationDelay: i * 90 + 'ms' }}
+            onMouseEnter={() => setHovered(p)} onFocus={() => setHovered(p)} onBlur={() => setHovered(undefined)}>
+            {formatId(p.id)}<span>{p.title} ↗</span><img src={previewSrc(p)} alt="" />
+          </a>)}
       </div>
       <div className="preview">
-        <p>PREVIEW / <span>{number(current.id)}</span></p>
-        <img key={current.id} src={preview(current)} alt="" />
+        <p>PREVIEW / <span>{formatId(current.id)}</span></p>
+        <img key={current.id} src={previewSrc(current)} alt="" />
       </div>
     </div>
     {project && <Detail project={project} />}

@@ -4,24 +4,26 @@ import { Header, Title } from './common'
 import projects from './projects.json'
 
 function EnterKey() {
+  const start = useRef({ x: 0, y: 0 })
   const dragged = useRef(false)
-  function drag(event: PointerEvent<HTMLButtonElement>) {
-    const { currentTarget: key, clientX, clientY, pointerId } = event
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+
+  function startDrag(e: PointerEvent<HTMLButtonElement>) {
+    start.current = { x: e.clientX, y: e.clientY }
     dragged.current = false
-    key.setPointerCapture(pointerId)
-    key.onpointermove = move => {
-      const x = move.clientX - clientX
-      const y = move.clientY - clientY
-      if (Math.hypot(x, y) > 5) dragged.current = true
-      if (dragged.current) key.style.translate = `${x / rem}rem ${y / rem}rem`
-    }
-    key.onlostpointercapture = () => {
-      key.onpointermove = null
-      key.style.translate = ''
-    }
+    e.currentTarget.setPointerCapture(e.pointerId)
   }
-  return <button className="key" aria-label="쿼리 실행" onPointerDown={drag}
+
+  function drag(e: PointerEvent<HTMLButtonElement>) {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
+    const x = e.clientX - start.current.x
+    const y = e.clientY - start.current.y
+    if (Math.hypot(x, y) > 5) dragged.current = true
+    if (dragged.current) e.currentTarget.style.translate = `${x}px ${y}px`
+  }
+
+  return <button className="enter-key" aria-label="쿼리 실행"
+    onPointerDown={startDrag} onPointerMove={drag}
+    onLostPointerCapture={e => { e.currentTarget.style.translate = '' }}
     onClick={e => { if (dragged.current && e.detail) e.preventDefault() }}>
     <span>ENTER</span>
   </button>
@@ -34,8 +36,8 @@ export function Intro() {
   const examples = help ? [detailQuery(1)] : [worksQuery, resumeQuery]
   const input = useRef<HTMLInputElement>(null)
   const history = useRef<string[]>([])
-  const cursor = useRef(0)
-  const swipe = useRef<React.Touch | null>(null)
+  const historyIndex = useRef(0)
+  const swipeStart = useRef<{ x: number; y: number } | null>(null)
 
   function showHelp(sql: string) {
     setMessage('')
@@ -47,7 +49,7 @@ export function Intro() {
     const sql = field.value.trim()
     const command = parseQuery(sql)
     if (sql && history.current.at(-1) !== sql) history.current.push(sql)
-    cursor.current = history.current.length
+    historyIndex.current = history.current.length
     field.focus()
     setMessage('')
     if (!command) return setMessage('쿼리를 확인해 주세요. HELP로 명령어 보기')
@@ -73,15 +75,16 @@ export function Intro() {
     onTouchStart={e => {
       const control = (e.target as Element).closest('input, button, a')
       const fits = e.currentTarget.offsetHeight <= innerHeight + 1
-      swipe.current = !control && fits && e.touches.length === 1 ? e.touches[0] : null
+      const { clientX: x, clientY: y } = e.touches[0]
+      swipeStart.current = !control && fits && e.touches.length === 1 ? { x, y } : null
     }}
     onTouchEnd={e => {
-      const start = swipe.current
-      swipe.current = null
+      const start = swipeStart.current
+      swipeStart.current = null
       if (!start || e.touches.length) return
       const end = e.changedTouches[0]
-      const dy = start.clientY - end.clientY
-      if (dy > 45 && dy > Math.abs(end.clientX - start.clientX)) {
+      const dy = start.y - end.clientY
+      if (dy > 45 && dy > Math.abs(end.clientX - start.x)) {
         requestAnimationFrame(() => document.getElementById('works')?.scrollIntoView())
       }
     }}>
@@ -109,10 +112,10 @@ export function Intro() {
           autoCapitalize="off" onKeyDown={e => {
             if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
             e.preventDefault()
-            const i = cursor.current + (e.key === 'ArrowUp' ? -1 : 1)
-            if (i < 0 || i > history.current.length) return
-            cursor.current = i
-            e.currentTarget.value = history.current[i] ?? ''
+            const index = historyIndex.current + (e.key === 'ArrowUp' ? -1 : 1)
+            if (index < 0 || index > history.current.length) return
+            historyIndex.current = index
+            e.currentTarget.value = history.current[index] ?? ''
             if (help) showHelp(e.currentTarget.value)
           }} />
         {help !== 'resume' && <div className="choices">
